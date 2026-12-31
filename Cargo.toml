@@ -1,3 +1,7 @@
 [workspace]
-members = ["crates/core"]
+members = ["crates/core", "crates/ui", "crates/desktop", "crates/web"]
+default-members = ["crates/core", "crates/desktop"]
 resolver = "2"
+
+[workspace.dependencies]
+gpui-kit = { version = "=1.2.0", default-features = false, features = ["gpui-pre", "x11"]}

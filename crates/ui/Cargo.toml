@@ -1,0 +1,8 @@
+[package]
+name = "b_astro_ui"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+b_astro_core = { path = "../core" }
+gpui-kit.workspace = true
