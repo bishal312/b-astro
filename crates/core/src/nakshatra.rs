@@ -1,4 +1,4 @@
-use crate::graha::Graha;
+use crate::Graha;
 
 /// 13°20' in arcseconds.
 pub(crate) const SPAN: u32 = 48_000;

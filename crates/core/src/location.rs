@@ -1,4 +1,4 @@
-use crate::{angle::Longitude, graha::Graha, nakshatra::Nakshatra, nakshatra::SPAN, rashi::Rashi};
+use crate::{Longitude, Graha, Nakshatra, nakshatra::SPAN, Rashi};
 
 const RASHI_SPAN: u32 = 108_000; // 30deg
 const PADA_SPAN: u32 = 12_000; // 3deg20'
