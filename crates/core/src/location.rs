@@ -17,4 +17,19 @@ pub struct Location {
     pub sub_lord: Graha,
 }
 
+pub fn locate(longitude: Longitude) -> Location {
+    let secs = longitude.arcseconds();
+    let rashi = Rashi::ALL[(secs / RASHI_SPAN) as usize];
+    let nakshatra = Nakshatra((secs / SPAN) as usize);
+    let offset = secs % SPAN;
 
+    Location {
+        rashi,
+        rashi_lord: rashi.lord(),
+        nakshatra,
+        nakshatra_lord: nakshatra.lord(),
+        pada: offset / PADA_SPAN + 1,
+        navamsha: Rashi::ALL[(secs / PADA_SPAN % 12) as usize],
+        sub_lord: nakshatra.sub_lord(offset).unwrap(),
+    }
+}
