@@ -625,6 +625,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "b_astro_content"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "toml 1.2.3+spec-1.1.0",
+]
+
+[[package]]
 name = "b_astro_core"
 version = "0.1.0"
 

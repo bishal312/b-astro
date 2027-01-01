@@ -1,0 +1,14 @@
+items = [
+  { id = "Mesha", english = "Aries", element = "Fire", modality = "Chara (movable)" },
+  { id = "Vrishabha", english = "Taurus", element = "Earth", modality = "Sthira (fixed)" },
+  { id = "Mithuna", english = "Gemini", element = "Air", modality = "Dvisvabhava (dual)" },
+  { id = "Karka", english = "Cancer", element = "Water", modality = "Chara (movable)" },
+  { id = "Simha", english = "Leo", element = "Fire", modality = "Sthira (fixed)" },
+  { id = "Kanya", english = "Virgo", element = "Earth", modality = "Dvisvabhava (dual)" },
+  { id = "Tula", english = "Libra", element = "Air", modality = "Chara (movable)" },
+  { id = "Vrischika", english = "Scorpio", element = "Water", modality = "Sthira (fixed)" },
+  { id = "Dhanu", english = "Sagittarius", element = "Fire", modality = "Dvisvabhava (dual)" },
+  { id = "Makara", english = "Capricorn", element = "Earth", modality = "Chara (movable)" },
+  { id = "Kumbha", english = "Aquarius", element = "Air", modality = "Sthira (fixed)" },
+  { id = "Meena", english = "Pisces", element = "Water", modality = "Dvisvabhava (dual)" },
+]

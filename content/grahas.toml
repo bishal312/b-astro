@@ -1,0 +1,11 @@
+items = [
+  { id = "Ketu", english = "South lunar node", karaka = "detachment, liberation" },
+  { id = "Shukra", english = "Venus", karaka = "love, art, comfort", day = "Friday", exalted = "Meena" },
+  { id = "Surya", english = "Sun", karaka = "self, father, authority", day = "Sunday", exalted = "Mesha" },
+  { id = "Chandra", english = "Moon", karaka = "mind, mother, emotions", day = "Monday", exalted = "Vrishabha" },
+  { id = "Mangala", english = "Mars", karaka = "energy, courage, siblings", day = "Tuesday", exalted = "Makara" },
+  { id = "Rahu", english = "North lunar node", karaka = "desire, the unfamiliar" },
+  { id = "Guru", english = "Jupiter", karaka = "wisdom, teachers, children", day = "Thursday", exalted = "Karka" },
+  { id = "Shani", english = "Saturn", karaka = "discipline, delay, work", day = "Saturday", exalted = "Tula" },
+  { id = "Budha", english = "Mercury", karaka = "intellect, speech, trade", day = "Wednesday", exalted = "Kanya" },
+]
