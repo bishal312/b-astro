@@ -4,5 +4,6 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+b_astro_core = { path = "../core" }
 serde = { version = "1.0.230", features = ["derive"] }
 toml = "1.2.3"
