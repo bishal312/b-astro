@@ -1,0 +1,11 @@
+New-Item -ItemType Directory -Force -Path crates\web\assets | Out-Null
+curl.exe -L -o crates\web\assets\IBMPlexSans-Regular.ttf https://raw.githubusercontent.com/IBM/plex/master/packages/plex-sans/fonts/complete/ttf/IBMPlexSans-Regular.ttf
+cargo build -p b_astro_web --target wasm32-unknown-unknown --release
+Select-String -Path Cargo.lock -Pattern '^name = "wasm-bindgen"$' -Context 0,1
+cargo install wasm-bindgen-cli --version 0.2.132
+wasm-bindgen --target web --out-dir crates/web/www/pkg target/wasm32-unknown-unknown/release/b_astro_web.wasm
+python3 -m http.server 8080 -d crates/web/www (alternative: npx --yes http-server crates\web\www -p 8081)
+
+Get-NetTCPConnection -LocalPort 8080 -ErrorAction SilentlyContinue | Select-Object LocalAddress, LocalPort, State, OwningProcess
+Stop-Process -Id <PID> -Force
+npx --yes http-server crates\web\www -p 8080

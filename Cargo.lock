@@ -647,6 +647,11 @@ dependencies = [
 [[package]]
 name = "b_astro_web"
 version = "0.1.0"
+dependencies = [
+ "b_astro_ui",
+ "gpui-kit",
+ "wasm-bindgen",
+]
 
 [[package]]
 name = "backtrace"
