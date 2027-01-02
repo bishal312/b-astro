@@ -57,4 +57,21 @@ fn parse<T: DeserializeOwned>(file: &str, text: &str) -> Result<Vec<T>, String> 
 }
 
 /// The first line of a lesson is its `# Title`.
-fn lesson(text: &'static str) -> Result
+fn lesson(text: &'static str) -> Result<Lesson, String> {
+    let (first, body) = text.split_once('\n').ok_or("lesson is empty")?;
+    let title = first.strip_prefix("# ").ok_or("lesson need a # title")?;
+    Ok(Lesson { title: title.trim(), body: body.trim() })
+}
+
+/// Fails if the file entries don't match what the core expects, in order.
+fn check(file: &str, found: Vec<&str>, expected: Vec<String>) -> Result<(), String> {
+    if found == expected {
+        Ok(())
+    } else {
+        Err(format!("{file}: expected {expected:?}, found {found:?}"))
+    }
+}
+
+pub fn load() -> Result<Library, String> {
+    
+}
