@@ -60,7 +60,10 @@ fn parse<T: DeserializeOwned>(file: &str, text: &str) -> Result<Vec<T>, String> 
 fn lesson(text: &'static str) -> Result<Lesson, String> {
     let (first, body) = text.split_once('\n').ok_or("lesson is empty")?;
     let title = first.strip_prefix("# ").ok_or("lesson need a # title")?;
-    Ok(Lesson { title: title.trim(), body: body.trim() })
+    Ok(Lesson {
+        title: title.trim(),
+        body: body.trim(),
+    })
 }
 
 /// Fails if the file entries don't match what the core expects, in order.
@@ -73,5 +76,47 @@ fn check(file: &str, found: Vec<&str>, expected: Vec<String>) -> Result<(), Stri
 }
 
 pub fn load() -> Result<Library, String> {
-    
+    let library = Library {
+        grahas: parse("grahas.toml", include_str!("../../../content/grahas.toml"))?,
+        rashis: parse("rashis.toml", include_str!("../../../content/rashis.toml"))?,
+        nakshatras: parse(
+            "nakshatras.toml",
+            include_str!("../../../content/nakshatras.toml"),
+        )?,
+        lessons: vec![
+            lesson(include_str!("../../../content/lessons/01-grahas.md"))?,
+            lesson(include_str!("../../../content/lessons/02-rashis.md"))?,
+            lesson(include_str!("../../../content/lessons/03-nakshatras.md"))?,
+        ],
+    };
+
+    check(
+        "grahas.toml",
+        library.grahas.iter().map(|g| g.id.as_str()).collect(),
+        Graha::DASHA_ORDER
+            .iter()
+            .map(|g| format!("{g:?}"))
+            .collect(),
+    )?;
+
+    check(
+        "rashis.toml",
+        library.rashis.iter().map(|r| r.id.as_str()).collect(),
+        Rashi::ALL.iter().map(|r| format!("{r:?}")).collect(),
+    )?;
+    check(
+        "nakshatras.toml",
+        library.nakshatras.iter().map(|n| n.name.as_str()).collect(),
+        // One nakshatra is 800 arcminutes.
+        (0..27)
+            .map(|i| {
+                locate(Longitude::from_dms(0, i * 800, 0))
+                    .nakshatra
+                    .name()
+                    .to_string()
+            })
+            .collect(),
+    )?;
+
+    Ok(library)
 }
